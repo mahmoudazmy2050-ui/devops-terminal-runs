@@ -1,0 +1,54 @@
+name: ep02-terminal-transcript
+# Installs VS Code on a real Windows machine, runs episode 2's commands and keeps the transcript.
+on:
+  workflow_dispatch:
+
+jobs:
+  transcript:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install VS Code
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = Join-Path $env:RUNNER_TEMP 'VSCodeSetup.exe'
+          Invoke-WebRequest -Uri 'https://update.code.visualstudio.com/latest/win32-x64/stable' -OutFile $exe -UseBasicParsing
+          $p = Start-Process -FilePath $exe -ArgumentList '/VERYSILENT','/NORESTART','/SP-','/MERGETASKS=!runcode,addtopath' -Wait -PassThru
+          "installer exit code: $($p.ExitCode)"
+          $bin = 'C:\Program Files\Microsoft VS Code\bin'
+          if (-not (Test-Path $bin)) { $bin = Join-Path $env:LOCALAPPDATA 'Programs\Microsoft VS Code\bin' }
+          "bin folder: $bin  exists: $(Test-Path $bin)"
+          $bin | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+          & (Join-Path $bin 'code.cmd') --version
+
+      - name: Build the desktop-shaped working folder
+        shell: powershell
+        run: |
+          foreach ($p in 'C:\Users\You\Desktop','C:\Users\You\Documents','C:\Users\You\Downloads','C:\Users\You\devops\notes') {
+            New-Item -ItemType Directory -Force -Path $p | Out-Null
+          }
+          $arabic = -join ([int[]](0x0645,0x0631,0x062D,0x0628,0x0627,0x0020,0x0628,0x0627,0x0644,0x0645,0x0633,0x0627,0x0631) | ForEach-Object { [char]$_ })
+          Set-Content 'C:\Users\You\devops\notes\hello.txt' $arabic -Encoding UTF8
+
+      - name: Run the episode commands under a transcript
+        shell: powershell
+        timeout-minutes: 15
+        run: |
+          try { $Host.UI.RawUI.BufferSize = New-Object System.Management.Automation.Host.Size(120, 4000) } catch { }
+          Set-Location 'C:\Users\You\devops'
+          Start-Transcript -Path "$env:RUNNER_TEMP\ep02-transcript.txt" -Force
+          & "$env:GITHUB_WORKSPACE\ep02-verify.ps1"
+          Stop-Transcript
+
+      - name: Print the transcript into the job log
+        shell: powershell
+        run: Get-Content "$env:RUNNER_TEMP\ep02-transcript.txt" -Encoding UTF8 | Write-Output
+
+      - name: Keep the transcript
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep02-transcript
+          path: ${{ runner.temp }}\ep02-transcript.txt
