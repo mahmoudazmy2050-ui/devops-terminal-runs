@@ -13,7 +13,7 @@ jobs:
       - name: Build the desktop-shaped working folder
         shell: powershell
         run: |
-          foreach ($p in 'C:\Users\You\Desktop','C:\Users\You\Documents','C:\Users\You\Downloads','C:\Users\You\Documents\devops\notes') {
+          foreach ($p in 'C:\Users\You\Desktop','C:\Users\You\Documents','C:\Users\You\Downloads') {
             New-Item -ItemType Directory -Force -Path $p | Out-Null
           }
 
