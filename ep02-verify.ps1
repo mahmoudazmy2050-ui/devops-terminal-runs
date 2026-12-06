@@ -9,7 +9,7 @@ $OutputEncoding = New-Object System.Text.UTF8Encoding($false)
 function Show([string]$label, [scriptblock]$sb) {
     Write-Output "=== BEGIN $label"
     try {
-        $out = & $sb 2>&1
+        $out = & $sb
         if ($null -ne $out) { $out | Out-String -Stream -Width 200 | ForEach-Object { Write-Output $_ } }
     }
     catch { Write-Output ("ERROR: " + $_.Exception.Message) }
