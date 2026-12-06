@@ -16,8 +16,8 @@ function Show([string]$label, [scriptblock]$sb) {
 }
 
 $here = (Get-Location).Path
-$tmp = Join-Path $env:TEMP ("dc-ep03-" + [guid]::NewGuid().ToString('N').Substring(0,6))
-New-Item -ItemType Directory -Path $tmp | Out-Null
+$tmp = 'C:\Users\You\devops'
+New-Item -ItemType Directory -Force -Path $tmp | Out-Null
 try {
     Show 'git-version'   { git --version }
     Show 'config-name'   { git config --global user.name "Your Name"; Write-Output "user.name set" }
@@ -51,6 +51,6 @@ finally {
     git config --global --unset user.name 2>$null
     git config --global --unset user.email 2>$null
     git config --global --unset init.defaultBranch 2>$null
-    Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
+    Remove-Item (Join-Path $tmp 'git-playground') -Recurse -Force -ErrorAction SilentlyContinue
 }
 exit 0
