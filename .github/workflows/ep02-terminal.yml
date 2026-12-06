@@ -16,8 +16,11 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $exe = Join-Path $env:RUNNER_TEMP 'VSCodeSetup.exe'
           Invoke-WebRequest -Uri 'https://update.code.visualstudio.com/latest/win32-x64/stable' -OutFile $exe -UseBasicParsing
-          $p = Start-Process -FilePath $exe -ArgumentList '/VERYSILENT','/NORESTART','/SP-','/MERGETASKS=!runcode,addtopath' -Wait -PassThru
-          "installer exit code: $($p.ExitCode)"
+          "downloaded: $((Get-Item $exe).Length) bytes"
+          $log = Join-Path $env:RUNNER_TEMP 'vscode-install.log'
+          $p = Start-Process -FilePath $exe -ArgumentList '/VERYSILENT','/NORESTART','/SP-','/SUPPRESSMSGBOXES',"/LOG=$log",'/MERGETASKS=!runcode,addtopath' -PassThru
+          if ($p.WaitForExit(420000)) { "installer exit code: $($p.ExitCode)" } else { "installer still running after 7 minutes" }
+          if (Test-Path $log) { Get-Content $log -Tail 15 }
           $bin = 'C:\Program Files\Microsoft VS Code\bin'
           if (-not (Test-Path $bin)) { $bin = Join-Path $env:LOCALAPPDATA 'Programs\Microsoft VS Code\bin' }
           "bin folder: $bin  exists: $(Test-Path $bin)"
