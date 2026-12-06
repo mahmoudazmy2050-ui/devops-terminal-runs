@@ -23,7 +23,7 @@ try {
     Show 'config-name'   { git config --global user.name "Your Name"; Write-Output "user.name set" }
     Show 'config-email'  { git config --global user.email "you@example.com"; Write-Output "user.email set" }
     Show 'config-branch' { git config --global init.defaultBranch main; Write-Output "init.defaultBranch set" }
-    Show 'config-list'   { git config --list }
+    Show 'config-list'   { git config --global --list }
     Set-Location $tmp
     Show 'mkdir-repo'    { New-Item -ItemType Directory git-playground | Out-Null; Write-Output "folder created" }
     Set-Location git-playground
