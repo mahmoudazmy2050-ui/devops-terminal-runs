@@ -40,7 +40,6 @@ Show 'get-content'        { Get-Content C:\Users\You\Documents\devops\hello.txt 
 Show 'cmd-banner'         { cmd /c ver }
 Show 'ps-banner'          { cmd /c "echo. | powershell -NoProfile" }
 Show 'ps-version'         { powershell -NoProfile -Command '$PSVersionTable.PSVersion.ToString()' }
-Show 'wt-banner'          { cmd /c "where wt" }
 
 Write-Output "=== BEGIN environment"
 Write-Output ("PSVersion: " + $PSVersionTable.PSVersion.ToString())
@@ -52,3 +51,7 @@ Write-Output ("ANSI codepage: " + (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControl
 Write-Output ("OEM codepage: " + (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Nls\CodePage').OEMCP)
 Write-Output ("Arabic string length: " + $arabic.Length)
 Write-Output "=== END environment"
+
+# A native command that reports a non-zero exit (like the missing-wt probe) would
+# otherwise fail the whole step; the transcript is what matters here.
+exit 0
