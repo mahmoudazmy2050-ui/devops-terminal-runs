@@ -1,0 +1,42 @@
+name: ep03-terminal-transcript
+# Runs episode 3 (git) on a real Windows runner and keeps the transcript.
+on:
+  workflow_dispatch:
+
+jobs:
+  transcript:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Git version on the runner
+        shell: powershell
+        run: git --version
+
+      - name: Point git at a neutral identity for the run
+        shell: powershell
+        run: |
+          git config --global user.name "Your Name"
+          git config --global user.email "you@example.com"
+          git config --global init.defaultBranch main
+
+      - name: Run the episode commands under a transcript
+        shell: powershell
+        timeout-minutes: 15
+        run: |
+          try { $Host.UI.RawUI.BufferSize = New-Object System.Management.Automation.Host.Size(120, 4000) } catch { }
+          Set-Location $env:RUNNER_TEMP
+          Start-Transcript -Path "$env:RUNNER_TEMP\ep03-transcript.txt" -Force
+          & "$env:GITHUB_WORKSPACE\ep03-verify.ps1"
+          Stop-Transcript
+
+      - name: Print the transcript into the job log
+        shell: powershell
+        run: Get-Content "$env:RUNNER_TEMP\ep03-transcript.txt" -Encoding UTF8 | Write-Output
+
+      - name: Keep the transcript
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep03-transcript
+          path: ${{ runner.temp }}\ep03-transcript.txt
