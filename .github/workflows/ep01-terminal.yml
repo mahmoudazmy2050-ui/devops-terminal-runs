@@ -1,0 +1,37 @@
+name: ep01-terminal-transcript
+# Runs episode 1's commands on a real Windows machine and keeps the transcript.
+# Nothing here is invented: every output line in the episode will come from this log.
+on:
+  workflow_dispatch:
+
+jobs:
+  transcript:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the desktop-shaped working folder
+        shell: powershell
+        run: |
+          foreach ($p in 'C:\Users\You\Desktop','C:\Users\You\Documents','C:\Users\You\Downloads','C:\Users\You\Documents\devops\notes') {
+            New-Item -ItemType Directory -Force -Path $p | Out-Null
+          }
+
+      - name: Run the episode commands under a transcript
+        shell: powershell
+        run: |
+          try { $Host.UI.RawUI.BufferSize = New-Object System.Management.Automation.Host.Size(120, 4000) } catch { }
+          Set-Location 'C:\Users\You\Documents\devops'
+          Start-Transcript -Path "$env:RUNNER_TEMP\ep01-transcript.txt" -Force
+          & "$env:GITHUB_WORKSPACE\ep01-verify.ps1"
+          Stop-Transcript
+
+      - name: Print the transcript into the job log
+        shell: powershell
+        run: Get-Content "$env:RUNNER_TEMP\ep01-transcript.txt" -Encoding UTF8 | Write-Output
+
+      - name: Keep the transcript
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep01-transcript
+          path: ${{ runner.temp }}\ep01-transcript.txt
