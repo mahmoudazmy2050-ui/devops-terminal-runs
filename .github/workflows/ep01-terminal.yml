@@ -21,7 +21,7 @@ jobs:
         shell: powershell
         run: |
           try { $Host.UI.RawUI.BufferSize = New-Object System.Management.Automation.Host.Size(120, 4000) } catch { }
-          Set-Location 'C:\Users\You\Documents\devops'
+          Set-Location 'C:\Users\You'
           Start-Transcript -Path "$env:RUNNER_TEMP\ep01-transcript.txt" -Force
           & "$env:GITHUB_WORKSPACE\ep01-verify.ps1"
           Stop-Transcript
