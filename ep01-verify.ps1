@@ -1,6 +1,13 @@
-# Episode 1 verification run, v2.
+# Episode 1 verification run, v3.
 # Real Windows, real PowerShell 5.1, real cmd. Every output line in the episode
 # comes from this run.
+#
+# v3 fixes from run #4:
+#  - the UI culture stays en-US so Get-Help can find the help content that
+#    Update-Help installs (ar-EG UI culture made Get-Help report missing help
+#    files); the date culture stays ar-EG, so Arabic month/day markers remain;
+#  - Show formats its block through Out-String, so ls and Get-Alias print their
+#    tables instead of a property dump.
 #
 # v2 fixes from run #3:
 #  - every command runs in the folder the episode shows (...\Documents\devops\notes),
@@ -14,7 +21,6 @@
 $ErrorActionPreference = 'Continue'
 
 try { [System.Threading.Thread]::CurrentThread.CurrentCulture = 'ar-EG' } catch { }
-try { [System.Threading.Thread]::CurrentThread.CurrentUICulture = 'ar-EG' } catch { }
 chcp 65001 | Out-Null
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
 $OutputEncoding = New-Object System.Text.UTF8Encoding($false)
@@ -34,7 +40,10 @@ try {
 
 function Show([string]$label, [scriptblock]$sb) {
     Write-Output "=== BEGIN $label"
-    try { & $sb | ForEach-Object { Write-Output $_ } }
+    try {
+        $out = & $sb
+        if ($null -ne $out) { $out | Out-String -Stream -Width 200 | ForEach-Object { Write-Output $_ } }
+    }
     catch { Write-Output ("ERROR: " + $_.Exception.Message) }
     Write-Output "=== END $label"
 }
