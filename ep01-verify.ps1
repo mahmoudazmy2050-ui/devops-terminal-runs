@@ -1,13 +1,18 @@
 # Episode 1 verification run. Real Windows, real PowerShell 5.1, real cmd.
-# The session is put into Arabic culture and UTF-8 console so the Arabic line comes
-# out the way an Arabic Windows shows it, instead of question marks.
+# This file is deliberately pure ASCII: Windows PowerShell 5.1 reads a .ps1
+# without a BOM as ANSI, which mangles any Arabic written directly in it.
+# The Arabic sentence is therefore built from its code points below.
 $ErrorActionPreference = 'Continue'
 
-try { [System.Threading.Thread]::CurrentThread.CurrentCulture = 'ar-EG' } catch {}
-try { [System.Threading.Thread]::CurrentThread.CurrentUICulture = 'ar-EG' } catch {}
+try { [System.Threading.Thread]::CurrentThread.CurrentCulture = 'ar-EG' } catch { }
+try { [System.Threading.Thread]::CurrentThread.CurrentUICulture = 'ar-EG' } catch { }
 chcp 65001 | Out-Null
-try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch {}
+try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
 $OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+
+# "marhaba belmasar" written the way the episode writes it, from code points:
+# 0645 0631 062D 0628 0627 (space) 0628 0627 0644 0645 0633 0627 0631
+$arabic = -join ([int[]](0x0645,0x0631,0x062D,0x0628,0x0627,0x0020,0x0628,0x0627,0x0644,0x0645,0x0633,0x0627,0x0631) | ForEach-Object { [char]$_ })
 
 function Show([string]$label, [scriptblock]$sb) {
     Write-Output "=== BEGIN $label"
@@ -24,12 +29,12 @@ Show 'cd-up'              { cd ..; pwd }
 Show 'mkdir-devops'       { cd "C:\Users\You\Documents"; mkdir devops; cd devops; pwd }
 Show 'mkdir-notes'        { mkdir notes; cd notes; pwd }
 Show 'new-item-hello'     { New-Item hello.txt -ItemType File }
-Show 'set-content-hello'  { Set-Content hello.txt "مرحبا بالمسار" -Encoding UTF8; Get-Content hello.txt }
+Show 'set-content-hello'  { Set-Content hello.txt $arabic -Encoding UTF8; Get-Content hello.txt }
 Show 'get-help'           { Get-Help Get-Content }
 Show 'get-help-examples'  { Get-Help Get-Content -Examples }
 Show 'get-alias'          { Get-Alias }
-Show 'cmd-dir'            { cmd /c "chcp 65001 >nul && cd /d C:\Users\You\Documents\devops && dir" }
-Show 'cmd-type'           { cmd /c "chcp 65001 >nul && cd /d C:\Users\You\Documents\devops && type hello.txt" }
+Show 'cmd-dir'            { cmd /c "chcp 65001 >nul & cd /d C:\Users\You\Documents\devops & dir" }
+Show 'cmd-type'           { cmd /c "chcp 65001 >nul & cd /d C:\Users\You\Documents\devops & type hello.txt" }
 Show 'get-content'        { Get-Content C:\Users\You\Documents\devops\hello.txt }
 
 Show 'cmd-banner'         { cmd /c ver }
@@ -45,4 +50,5 @@ Write-Output ("ConsoleWidth: " + $Host.UI.RawUI.BufferSize.Width)
 Write-Output ("ConsoleEncoding: " + [Console]::OutputEncoding.WebName)
 Write-Output ("ANSI codepage: " + (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Nls\CodePage').ACP)
 Write-Output ("OEM codepage: " + (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Nls\CodePage').OEMCP)
+Write-Output ("Arabic string length: " + $arabic.Length)
 Write-Output "=== END environment"
