@@ -20,7 +20,7 @@ $tmp = Join-Path $env:TEMP ("dc-ep04-" + [guid]::NewGuid().ToString('N').Substri
 New-Item -ItemType Directory -Path $tmp | Out-Null
 $key = Join-Path $tmp 'id_ed25519'
 try {
-    Show 'ssh-version' { ssh -V 2>&1 }
+    Show 'ssh-version' { cmd /c "ssh -V 2>&1" }
 
     Show 'keygen' { ssh-keygen -t ed25519 -f $key -N '""' -C "you@example.com" 2>&1 }
 
@@ -40,7 +40,7 @@ try {
         (Get-Service ssh-agent).Status
     }
 
-    Show 'agent-add' { ssh-add $key 2>&1 }
+    Show 'agent-add' { cmd /c "ssh-add $key 2>&1" }
 
     Show 'agent-list' { ssh-add -l 2>&1 }
 
@@ -49,7 +49,7 @@ try {
         Write-Output "public key copied to clipboard"
     }
 
-    Show 'ssh-test' { ssh -o StrictHostKeyChecking=accept-new -o BatchMode=yes -T git@github.com 2>&1; Write-Output ("exit code: " + $LASTEXITCODE) }
+    Show 'ssh-test' { cmd /c "echo yes| ssh -T git@github.com 2>&1"; Write-Output ("exit code: " + $LASTEXITCODE) }
 
     $repo = Join-Path $tmp 'git-playground'
     New-Item -ItemType Directory -Path $repo | Out-Null
