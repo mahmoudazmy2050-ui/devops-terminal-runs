@@ -22,10 +22,7 @@ $key = Join-Path $tmp 'id_ed25519'
 try {
     Show 'ssh-version' { ssh -V 2>&1 }
 
-    Show 'keygen-interactive' {
-        $answers = "$key`n`n`n"
-        $answers | ssh-keygen -t ed25519 -C "you@example.com" 2>&1
-    }
+    Show 'keygen' { ssh-keygen -t ed25519 -f $key -N '""' -C "you@example.com" 2>&1 }
 
     Show 'pubkey-show' { Get-Content "$key.pub" }
 
