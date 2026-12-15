@@ -1,0 +1,56 @@
+name: ep07-terminal-transcript
+# Runs episode 7 (Python, venv, full tool check) on a real Windows runner, keeps the transcript in the repo.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  transcript:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Point git at a neutral identity for the run
+        shell: powershell
+        run: |
+          git config --global user.name "Your Name"
+          git config --global user.email "you@example.com"
+          git config --global init.defaultBranch main
+
+      - name: Prepare the machine so all seven tools exist
+        shell: powershell
+        run: |
+          corepack enable
+          choco install vscode -y --no-progress
+
+      - name: Run the episode commands under a transcript
+        shell: powershell
+        timeout-minutes: 15
+        run: |
+          try { $Host.UI.RawUI.BufferSize = New-Object System.Management.Automation.Host.Size(120, 4000) } catch { }
+          Set-Location $env:RUNNER_TEMP
+          Start-Transcript -Path "$env:RUNNER_TEMP\ep07-transcript.txt" -Force
+          & "$env:GITHUB_WORKSPACE\ep07-verify.ps1"
+          Stop-Transcript
+
+      - name: Print the transcript into the job log
+        shell: powershell
+        run: Get-Content "$env:RUNNER_TEMP\ep07-transcript.txt" -Encoding UTF8 | Write-Output
+
+      - name: Commit the transcript back so it can be read without the job log
+        shell: powershell
+        run: |
+          Copy-Item "$env:RUNNER_TEMP\ep07-transcript.txt" "$env:GITHUB_WORKSPACE\ep07-terminal-run.md" -Force
+          Set-Location $env:GITHUB_WORKSPACE
+          git add ep07-terminal-run.md
+          git -c user.name="runner" -c user.email="runner@users.noreply.github.com" commit -m "ep07 terminal transcript" | Out-Null
+          git push
+
+      - name: Keep the transcript
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep07-transcript
+          path: ${{ runner.temp }}\ep07-transcript.txt
