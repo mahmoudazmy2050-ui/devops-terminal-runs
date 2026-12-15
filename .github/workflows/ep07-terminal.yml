@@ -31,6 +31,8 @@ jobs:
         timeout-minutes: 15
         run: |
           try { $Host.UI.RawUI.BufferSize = New-Object System.Management.Automation.Host.Size(120, 4000) } catch { }
+          # Reopen the terminal, in effect: pick up the PATH the VS Code install wrote during this job.
+          $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
           Set-Location $env:RUNNER_TEMP
           Start-Transcript -Path "$env:RUNNER_TEMP\ep07-transcript.txt" -Force
           & "$env:GITHUB_WORKSPACE\ep07-verify.ps1"
