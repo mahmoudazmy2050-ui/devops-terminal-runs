@@ -1,12 +1,12 @@
 ﻿**********************
 Windows PowerShell transcript start
-Start time: 20261215100221
+Start time: 20261215100518
 Username: runnervm7itno\runneradmin
 RunAs User: runnervm7itno\runneradmin
 Configuration Name: 
 Machine: runnervm7itno (Microsoft Windows NT 10.0.20348.0)
-Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -command . 'D:\a\_temp\e87ff6f9-e582-4c1b-86bb-f65207ebc2c5.ps1'
-Process ID: 1096
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -command . 'D:\a\_temp\ad87b93f-3eaf-46fc-b65a-51413dcf12cf.ps1'
+Process ID: 340
 PSVersion: 5.1.20348.5773
 PSEdition: Desktop
 PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.5773
@@ -51,21 +51,6 @@ package-lock.json
 package.json
 2026
 === pnpm ===
-node.exe : ! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-12.29.0.tgz
-At C:\Program Files\nodejs\pnpm.ps1:16 char:5
-+     & "$basedir/node$exe"  "$basedir/node_modules/corepack/dist/pnpm. ...
-+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (! Corepack is a...npm-12.29.0.tgz:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
-node.exe : ! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-12.29.0.tgz
-At C:\Program Files\nodejs\pnpm.ps1:16 char:5
-+     & "$basedir/node$exe"  "$basedir/node_modules/corepack/dist/pnpm. ...
-+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (! Corepack is a...npm-12.29.0.tgz:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
-
-Downloading the pnpm 12.29.0 binary for win32-x64...
-Downloading the pnpm 12.29.0 binary for win32-x64...
 12.29.0
 Wrote to D:\a\_temp\ep06\hello-pnpm\package.json
 
@@ -101,7 +86,7 @@ Packages: +1 (100% downloaded)
 dependencies:
 + dayjs 1.11.23
 
-Done in 214ms using pnpm v12.29.0
+Done in 189ms using pnpm v12.29.0
 
 node_modules  
 package.json  
@@ -112,5 +97,5 @@ temp folder removed: True
 pnpm still on the machine: False
 **********************
 Windows PowerShell transcript end
-End time: 20261215100242
+End time: 20261215100539
 **********************
