@@ -1,0 +1,57 @@
+﻿# Template for a course episode terminal run. Base every new episode on the previous
+# episode's committed workflow, not on a fresh draft: this shape is the one that works.
+# What it must have, and what ep08's first draft was missing:
+#   1. actions/checkout@v4 so the verify script is in the workspace.
+#   2. permissions: contents: write plus a commit-and-push step, so the transcript
+#      comes back as a file in the repo and not only as job-log noise.
+#   3. the transcript printed into the job log as well.
+#   4. a neutral git identity step, because the runner has none.
+name: ep19-terminal-transcript
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  transcript:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Point git at a neutral identity for the run
+        shell: powershell
+        run: |
+          git config --global user.name "Your Name"
+          git config --global user.email "you@example.com"
+          git config --global init.defaultBranch main
+
+      - name: Run the episode commands under a transcript
+        shell: powershell
+        timeout-minutes: 15
+        run: |
+          try { $Host.UI.RawUI.BufferSize = New-Object System.Management.Automation.Host.Size(120, 4000) } catch { }
+          Set-Location $env:RUNNER_TEMP
+          Start-Transcript -Path "$env:RUNNER_TEMP\ep19-transcript.txt" -Force
+          & "$env:GITHUB_WORKSPACE\ep19-verify.ps1"
+          Stop-Transcript
+
+      - name: Print the transcript into the job log
+        shell: powershell
+        run: Get-Content "$env:RUNNER_TEMP\ep19-transcript.txt" -Encoding UTF8 | Write-Output
+
+      - name: Commit the transcript back so it can be read without the job log
+        shell: powershell
+        run: |
+          Copy-Item "$env:RUNNER_TEMP\ep19-transcript.txt" "$env:GITHUB_WORKSPACE\ep19-terminal-run.md" -Force
+          Set-Location $env:GITHUB_WORKSPACE
+          git add ep19-terminal-run.md
+          git -c user.name="runner" -c user.email="runner@users.noreply.github.com" commit -m "ep19 terminal transcript" | Out-Null
+          git push
+
+      - name: Keep the transcript
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep19-transcript
+          path: ${{ runner.temp }}\ep19-transcript.txt
