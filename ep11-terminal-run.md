@@ -1,12 +1,12 @@
 ﻿**********************
 Windows PowerShell transcript start
-Start time: 20261221113855
+Start time: 20261221114148
 Username: runnervm4wwbs\runneradmin
 RunAs User: runnervm4wwbs\runneradmin
 Configuration Name: 
 Machine: runnervm4wwbs (Microsoft Windows NT 10.0.20348.0)
-Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -command . 'D:\a\_temp\9738a4e0-ab65-4ffc-a190-25fff6578ec6.ps1'
-Process ID: 4248
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -command . 'D:\a\_temp\6a0b11cc-487f-44c8-b646-d2fd11460768.ps1'
+Process ID: 4292
 PSVersion: 5.1.20348.6016
 PSEdition: Desktop
 PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.6016
@@ -20,10 +20,10 @@ Transcript started, output file is D:\a\_temp\ep11-transcript.txt
 === the tool we are using ===
 v22.24.0
 === step 1: a normal function, and one that forgets return ===
-Ù…Ø±Ø­Ø¨Ø§ Sara
+مرحبا Sara
 undefined
 === step 2: arrow, default value, and any number of arguments ===
-Ù…Ø±Ø­Ø¨Ø§ Sara
+مرحبا Sara
 undefined
 5
 50 150
@@ -53,7 +53,7 @@ ReferenceError: l is not defined
 
 Node.js v22.24.0
 === step 4: the closure counter ===
-Ù…Ø±Ø­Ø¨Ø§ Sara
+مرحبا Sara
 undefined
 5
 50 150
@@ -63,12 +63,12 @@ undefined
 === the files as they ended ===
 --- funcs.js ---
 function greet(name) {
-  return `Ù…Ø±Ø­Ø¨Ø§ ${name}`
+  return `مرحبا ${name}`
 }
 console.log(greet("Sara"))
 
 function bad(name) {
-  const msg = `Ù…Ø±Ø­Ø¨Ø§ ${name}`
+  const msg = `مرحبا ${name}`
 }
 console.log(bad("Sara"))
 
@@ -105,5 +105,5 @@ console.log(l)
 temp folder removed: True
 **********************
 Windows PowerShell transcript end
-End time: 20261221113859
+End time: 20261221114151
 **********************
