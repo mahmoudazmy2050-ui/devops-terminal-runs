@@ -59,7 +59,7 @@ Set-Content -Path header.txt -Value 'header' -Encoding utf8
 git add . | Out-String -Stream
 git commit -m "إضافة الهيدر" | Out-String -Stream
 git switch feature/footer | Out-String -Stream
-git rebase main | Out-String -Stream
+git rebase main 2>&1 | Out-String -Stream
 git log --oneline --graph --all | Out-String -Stream
 
 Write-Output '=== the same log on main, to show the difference ==='
