@@ -1,4 +1,4 @@
-# ep11-verify.ps1 - runs the episode 11 (functions) code on a real Windows runner.
+﻿# ep11-verify.ps1 - runs the episode 11 (functions) code on a real Windows runner.
 # One functions file grows in three steps, and a small separate file shows the scope comparison so
 # the deliberate crash does not stop the rest of the run. Every step is run and printed as it happens,
 # so the transcript shows the file growing rather than four unrelated demos.
