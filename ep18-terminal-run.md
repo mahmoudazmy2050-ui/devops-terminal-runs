@@ -1,12 +1,12 @@
 ﻿**********************
 Windows PowerShell transcript start
-Start time: 20261221151249
+Start time: 20261221151527
 Username: runnervm4wwbs\runneradmin
 RunAs User: runnervm4wwbs\runneradmin
 Configuration Name: 
 Machine: runnervm4wwbs (Microsoft Windows NT 10.0.20348.0)
-Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -command . 'D:\a\_temp\13c45623-aaa4-4aa3-bb7a-7f82ae6c4fe0.ps1'
-Process ID: 7632
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -command . 'D:\a\_temp\b540229d-9445-4fcc-8e5a-590eacd16ba8.ps1'
+Process ID: 2888
 PSVersion: 5.1.20348.6016
 PSEdition: Desktop
 PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.6016
@@ -21,18 +21,32 @@ Transcript started, output file is D:\a\_temp\ep18-transcript.txt
 git version 2.56.1.windows.2
 === setup: a repository with one commit ===
 Initialized empty Git repository in D:/a/_temp/ep18/branchdemo/.git/
-[main (root-commit) f411189] إضافة ملف التشغيل
+[main (root-commit) 080e2e2] إضافة ملف التشغيل
  2 files changed, 2 insertions(+)
  create mode 100644 README.md
  create mode 100644 app.js
 main
 === step 1: a new branch and work on it ===
-[feature/login 5eca480] شاشة الدخول
+git : Switched to a new branch 'feature/login'
+At D:\a\devops-terminal-runs\devops-terminal-runs\ep18-verify.ps1:27 char:1
++ git switch -c feature/login 2>&1 | Out-String -Stream
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Switched to a new branch 'feature/login':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[feature/login b78819e] شاشة الدخول
  2 files changed, 2 insertions(+), 1 deletion(-)
  create mode 100644 login.txt
 feature/login
 === step 2: back on main, edit the same line ===
-[main 7cfb259] تعديل رسالة الترحيب
+git : Switched to branch 'main'
+At D:\a\devops-terminal-runs\devops-terminal-runs\ep18-verify.ps1:35 char:1
++ git switch main 2>&1 | Out-String -Stream
++ ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Switched to branch 'main':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[main 1616642] تعديل رسالة الترحيب
  1 file changed, 1 insertion(+), 1 deletion(-)
 === step 3: merge stops on a conflict ===
 Auto-merging app.js
@@ -47,20 +61,41 @@ A  login.txt
 ﻿console.log("شاشة الدخول")
 >>>>>>> feature/login
 === step 4: resolve, add, commit, and read the graph ===
-[main 6b5642a] حل التعارض: دمج شاشة الدخول مع رسالة الترحيب
-*   6b5642a حل التعارض: دمج شاشة الدخول مع رسالة الترحيب
+[main c8c0b08] حل التعارض: دمج شاشة الدخول مع رسالة الترحيب
+*   c8c0b08 حل التعارض: دمج شاشة الدخول مع رسالة الترحيب
 |\
-| * 5eca480 شاشة الدخول
-* | 7cfb259 تعديل رسالة الترحيب
+| * b78819e شاشة الدخول
+* | 1616642 تعديل رسالة الترحيب
 |/
-* f411189 إضافة ملف التشغيل
+* 080e2e2 إضافة ملف التشغيل
 === step 5: a second branch for rebase ===
-[feature/footer 66b17e3] إضافة الفوتر
+git : Switched to a new branch 'feature/footer'
+At D:\a\devops-terminal-runs\devops-terminal-runs\ep18-verify.ps1:53 char:1
++ git switch -c feature/footer 2>&1 | Out-String -Stream
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Switched to a n...feature/footer':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[feature/footer 9340aaa] إضافة الفوتر
  1 file changed, 1 insertion(+)
  create mode 100644 footer.txt
-[main 25b04e2] إضافة الهيدر
+git : Switched to branch 'main'
+At D:\a\devops-terminal-runs\devops-terminal-runs\ep18-verify.ps1:57 char:1
++ git switch main 2>&1 | Out-String -Stream
++ ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Switched to branch 'main':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[main cbe58e3] إضافة الهيدر
  1 file changed, 1 insertion(+)
  create mode 100644 header.txt
+git : Switched to branch 'feature/footer'
+At D:\a\devops-terminal-runs\devops-terminal-runs\ep18-verify.ps1:61 char:1
++ git switch feature/footer 2>&1 | Out-String -Stream
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Switched to branch 'feature/footer':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
 git : Rebasing (1/1)
 At D:\a\devops-terminal-runs\devops-terminal-runs\ep18-verify.ps1:62 char:1
 + git rebase main 2>&1 | Out-String -Stream
@@ -69,24 +104,31 @@ At D:\a\devops-terminal-runs\devops-terminal-runs\ep18-verify.ps1:62 char:1
     + FullyQualifiedErrorId : NativeCommandError
 
 Successfully rebased and updated refs/heads/feature/footer.
-* b44fc19 إضافة الفوتر
-* 25b04e2 إضافة الهيدر
-*   6b5642a حل التعارض: دمج شاشة الدخول مع رسالة الترحيب
+* f141803 إضافة الفوتر
+* cbe58e3 إضافة الهيدر
+*   c8c0b08 حل التعارض: دمج شاشة الدخول مع رسالة الترحيب
 |\
-| * 5eca480 شاشة الدخول
-* | 7cfb259 تعديل رسالة الترحيب
+| * b78819e شاشة الدخول
+* | 1616642 تعديل رسالة الترحيب
 |/
-* f411189 إضافة ملف التشغيل
+* 080e2e2 إضافة ملف التشغيل
 === the same log on main, to show the difference ===
-* b44fc19 إضافة الفوتر
-* 25b04e2 إضافة الهيدر
-*   6b5642a حل التعارض: دمج شاشة الدخول مع رسالة الترحيب
+git : Switched to branch 'main'
+At D:\a\devops-terminal-runs\devops-terminal-runs\ep18-verify.ps1:66 char:1
++ git switch main 2>&1 | Out-String -Stream
++ ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Switched to branch 'main':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+* f141803 إضافة الفوتر
+* cbe58e3 إضافة الهيدر
+*   c8c0b08 حل التعارض: دمج شاشة الدخول مع رسالة الترحيب
 |\
-| * 5eca480 شاشة الدخول
-* | 7cfb259 تعديل رسالة الترحيب
+| * b78819e شاشة الدخول
+* | 1616642 تعديل رسالة الترحيب
 |/
-* f411189 إضافة ملف التشغيل
+* 080e2e2 إضافة ملف التشغيل
 **********************
 Windows PowerShell transcript end
-End time: 20261221151250
+End time: 20261221151528
 **********************
