@@ -24,7 +24,7 @@ git commit -m "إضافة ملف التشغيل" | Out-String -Stream
 git branch --show-current | Out-String -Stream
 
 Write-Output '=== step 1: a new branch and work on it ==='
-git switch -c feature/login | Out-String -Stream
+git switch -c feature/login 2>&1 | Out-String -Stream
 Set-Content -Path app.js -Value 'console.log("شاشة الدخول")' -Encoding utf8
 Set-Content -Path login.txt -Value 'login form' -Encoding utf8
 git add . | Out-String -Stream
@@ -32,7 +32,7 @@ git commit -m "شاشة الدخول" | Out-String -Stream
 git branch --show-current | Out-String -Stream
 
 Write-Output '=== step 2: back on main, edit the same line ==='
-git switch main | Out-String -Stream
+git switch main 2>&1 | Out-String -Stream
 Set-Content -Path app.js -Value 'console.log("رسالة الترحيب")' -Encoding utf8
 git commit -am "تعديل رسالة الترحيب" | Out-String -Stream
 
@@ -50,18 +50,18 @@ git commit -m "حل التعارض: دمج شاشة الدخول مع رسالة
 git log --oneline --graph --all | Out-String -Stream
 
 Write-Output '=== step 5: a second branch for rebase ==='
-git switch -c feature/footer | Out-String -Stream
+git switch -c feature/footer 2>&1 | Out-String -Stream
 Set-Content -Path footer.txt -Value 'footer' -Encoding utf8
 git add . | Out-String -Stream
 git commit -m "إضافة الفوتر" | Out-String -Stream
-git switch main | Out-String -Stream
+git switch main 2>&1 | Out-String -Stream
 Set-Content -Path header.txt -Value 'header' -Encoding utf8
 git add . | Out-String -Stream
 git commit -m "إضافة الهيدر" | Out-String -Stream
-git switch feature/footer | Out-String -Stream
+git switch feature/footer 2>&1 | Out-String -Stream
 git rebase main 2>&1 | Out-String -Stream
 git log --oneline --graph --all | Out-String -Stream
 
 Write-Output '=== the same log on main, to show the difference ==='
-git switch main | Out-String -Stream
+git switch main 2>&1 | Out-String -Stream
 git log --oneline --graph --all | Out-String -Stream
